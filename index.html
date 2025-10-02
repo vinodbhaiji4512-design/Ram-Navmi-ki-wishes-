@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌸 शुभ राम नवमी Wishes 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom, #ffeb99, #ffcc66);
+      text-align: center;
+      padding: 20px;
+    }
+    img {
+      max-width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    h1 {
+      color: #b5651d;
+      font-size: 28px;
+      margin-top: 15p[]x;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 8px #ffb700; }
+      to { text-shadow: 0 0 20px #ff8000; }
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 80%;
+      max-width: 300px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      background: #ff8000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #e67300;
+    }
+    .wish-box {
+      margin-top: 25px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      display: inline-block;
+      animation: pop 0.8s ease;
+    }
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    p.msg {
+      font-size: 18px;
+      color: #333;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Section -->
+  <div id="mainSection">
+    <img src="sri-ram-ram.gif" alt="Jai Shree Ram">
+    <h1>🌸 Ram navmi ki hardik shubhkamnaye  🌸</h1>
+    <p>अपना नाम लिखिए और WhatsApp पर शुभकामनाएं शेयर कीजिए 👇</p>
+    <input type="text" id="senderName" placeholder="अपना नाम लिखें">
+    <br>
+    <button onclick="generateWhatsAppLink()">👉 WhatsApp पर भेजें</button>
+  </div>
+
+  <!-- Wish Section -->
+  <div id="wishSection" style="display:none;">
+    <img src="sri-ram-ram.gif" alt="Jai Shree Ram">
+    <div class="wish-box">
+      <h1>🌸 शुभ राम नवमी 🌸</h1>
+      <p id="wishMessage" class="msg"></p>
+    </div>
+    <div style="margin-top:15px;">
+      <input type="text" id="replyName" placeholder="आपका नाम लिखें">
+      <br>
+      <button onclick="replyWish()">👉 मैं भी भेजना चाहता हूँ</button>
+    </div>
+  </div>
+
+  <script>
+    // URL parameter check for wish display
+    const urlParams = new URLSearchParams(window.location.search);
+    const receivedName = urlParams.get('name');
+    if (receivedName) {
+      document.getElementById('mainSection').style.display = 'none';
+      document.getElementById('wishSection').style.display = 'block';
+
+      // Custom शुभकामना message
+      document.getElementById('wishMessage').innerText =
+        `${receivedName} की ओर से\nआप और आपके परिवार व मित्रों को\nराम नवमी की हार्दिक शुभकामनाएँ 🙏✨`;
+    }
+
+    // लिंक बनाना और WhatsApp पर भेजना
+    function generateWhatsAppLink() {
+      const name = document.getElementById('senderName').value.trim();
+      if (!name) {
+        alert('कृपया अपना नाम लिखें 🙏');
+        return;
+      }
+      const currentURL = window.location.origin + window.location.pathname;
+      const shareLink = `${currentURL}?name=${encodeURIComponent(name)}`;
+
+      const message = `🌸 जय श्री राम 🌸\n${name} की ओर से\nआप और आपके परिवार व मित्रों को\nराम नवमी की हार्दिक शुभकामनाएँ 🙏✨\n👉 शुभकामनाएं देखने के लिए लिंक खोलें:\n${shareLink}`;
+
+      const whatsappURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.location.href = whatsappURL; // ✅ सीधा WhatsApp पर शेयर होगा
+    }
+
+    // Reply लिंक बनाना
+    function replyWish() {
+      const name = document.getElementById('replyName').value.trim();
+      if (!name) {
+        alert('कृपया अपना नाम लिखें 🙏');
+        return;
+      }
+      const currentURL = window.location.origin + window.location.pathname;
+      const newLink = `${currentURL}?name=${encodeURIComponent(name)}`;
+
+      const message = `🌸 जय श्री राम 🌸\n${name} की ओर से\nआप और आपके परिवार व मित्रों को\nराम नवमी की हार्दिक शुभकामनाएँ 🙏✨\n👉 शुभकामनाएं देखने के लिए लिंक खोलें:\n${newLink}`;
+
+      const whatsappURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.location.href = whatsappURL;
+    }
+  </script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'fb9d87cc7d7f7eee0f9a179cb28c8f76',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/fb9d87cc7d7f7eee0f9a179cb28c8f76/invoke.js"></script>
